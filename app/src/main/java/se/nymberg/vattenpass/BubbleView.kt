@@ -24,21 +24,21 @@ class BubbleView @JvmOverloads constructor(
 
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = dp(2f)
-        color = Color.parseColor("#B0BEC5")
+        strokeWidth = dp(1.5f)
+        color = Color.parseColor("#9B968A")
     }
     private val center = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = dp(1.5f)
-        color = Color.parseColor("#607D8B")
+        color = Color.parseColor("#9B968A")
     }
     private val cross = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         strokeWidth = dp(1f)
-        color = Color.parseColor("#CFD8DC")
+        color = Color.parseColor("#D8D2C6")
     }
     private val bubble = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.parseColor("#66BB6A")
+        color = Color.parseColor("#5E7D5A")
     }
 
     /** Tolerans i grader för "i våg" (grön bubbla). */
@@ -72,9 +72,9 @@ class BubbleView @JvmOverloads constructor(
         val by = cy + ny * maxOffset
 
         bubble.color = if (tiltDeg <= levelTolerance)
-            Color.parseColor("#43A047")   // grön: i våg
+            Color.parseColor("#5E7D5A")   // salvia: i våg
         else
-            Color.parseColor("#FFB300")   // gul: lutar
+            Color.parseColor("#B5793C")   // dämpad amber: lutar
         canvas.drawCircle(bx, by, bubbleR, bubble)
     }
 

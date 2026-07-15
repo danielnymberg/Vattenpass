@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Vattenpass</string>
+    <string name="brand_url">danyapps.se</string>
+
+    <string name="mode_flat">Platt</string>
+    <string name="mode_edge">Kant</string>
+    <string name="mode_flat_hint">Lägg telefonen platt på ytan (skärmen upp)</string>
+    <string name="mode_edge_hint">Res telefonen och lägg en rak kortsida längs lutningen</string>
 
     <string name="angle_deg">%1$.1f°</string>
     <string name="sub_level">I våg</string>
@@ -13,7 +19,7 @@
     <string name="zero_reset">Nollning återställd (håll Nolla för att återställa)</string>
 
     <string name="roof_header">Tak-läge</string>
-    <string name="roof_sub">Lägg telefonen platt mot takytan. Grönt = taktäckningen klarar den uppmätta lutningen.</string>
+    <string name="roof_sub">Mät takets lutning (platt eller kant-läge). Grönt = taktäckningen klarar den uppmätta lutningen.</string>
     <string name="min_pitch">Min %1$.0f°</string>
     <string name="suitable">Lämplig</string>
     <string name="needs_more">Kräver ≥%1$.0f°</string>

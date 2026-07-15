@@ -16,6 +16,7 @@ import androidx.appcompat.app.AppCompatActivity
 import se.nymberg.vattenpass.databinding.ActivityMainBinding
 import kotlin.math.abs
 import kotlin.math.acos
+import kotlin.math.asin
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 import kotlin.math.tan
@@ -30,6 +31,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
 
     private val gravity = FloatArray(3)
     private var frozen = false
+    private var edgeMode = false
 
     /** En status-TextView per taktäckning, i samma ordning som ROOFINGS. */
     private val roofStatus = ArrayList<TextView>()
@@ -56,6 +58,20 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             toast(getString(R.string.zero_reset))
             true
         }
+
+        binding.modeFlat.isChecked = true
+        updateModeHint()
+        binding.modeToggle.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (isChecked) {
+                edgeMode = checkedId == binding.modeEdge.id
+                binding.bubble.visibility = if (edgeMode) android.view.View.GONE else android.view.View.VISIBLE
+                updateModeHint()
+            }
+        }
+    }
+
+    private fun updateModeHint() {
+        binding.modeHint.setText(if (edgeMode) R.string.mode_edge_hint else R.string.mode_flat_hint)
     }
 
     override fun onResume() {
@@ -92,9 +108,15 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         val norm = sqrt(gx * gx + gy * gy + gz * gz)
         if (norm < 1e-3f) return
 
-        // Ytans lutning från horisontalplanet (0° = plant, 90° = lodrätt).
-        val rawTilt = Math.toDegrees(acos((gz / norm).coerceIn(-1f, 1f).toDouble())).toFloat()
-        val tilt = (rawTilt - prefs.offTilt).coerceAtLeast(0f)
+        // Platt-läge: ytans lutning via telefonens rygg (acos gz).
+        // Kant-läge: lutningen på telefonens långsida (asin gy) — för att lägga
+        // en rak kortsida längs lutningen när ryggen inte kan ligga platt.
+        val tilt = if (edgeMode) {
+            Math.toDegrees(asin((abs(gy) / norm).coerceIn(0f, 1f).toDouble())).toFloat()
+        } else {
+            val rawTilt = Math.toDegrees(acos((gz / norm).coerceIn(-1f, 1f).toDouble())).toFloat()
+            (rawTilt - prefs.offTilt).coerceAtLeast(0f)
+        }
 
         // Bubblans läge: mot den höga sidan. Skärm-x höger, skärm-y ned.
         val nx = -gx / norm - prefs.offNx
@@ -152,7 +174,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             val note = TextView(this).apply {
                 text = getString(R.string.min_pitch, r.minDeg) + " · " + r.note
                 setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
-                setTextColor(Color.parseColor("#8A8A80"))
+                setTextColor(Color.parseColor("#5A5A50"))
             }
             texts.addView(name)
             texts.addView(note)
@@ -172,7 +194,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             val ok = tilt >= r.minDeg
             roofStatus[i].apply {
                 text = if (ok) getString(R.string.suitable) else getString(R.string.needs_more, r.minDeg)
-                setTextColor(if (ok) Color.parseColor("#2E7D32") else Color.parseColor("#B0AA9E"))
+                setTextColor(if (ok) Color.parseColor("#5E7D5A") else Color.parseColor("#9B968A"))
             }
         }
     }

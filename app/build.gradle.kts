@@ -28,10 +28,23 @@ android {
         jvmTarget = "17"
     }
 
+    signingConfigs {
+        // Fast, delad DaNy-nyckel → uppgraderingar går att installera över varandra.
+        create("stable") {
+            storeFile = rootProject.file("danyapps-release.keystore")
+            storePassword = "danyapps"
+            keyAlias = "danyapps"
+            keyPassword = "danyapps"
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("stable")
+        }
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("stable")
         }
     }
 }
